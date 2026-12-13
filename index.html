@@ -15,24 +15,27 @@
 @media (prefers-color-scheme:dark){:root:not([data-mode=light]){--bg:#121212;--desk:#0a0a0a;--ink:#e6e6e6;--sub:#a0a4ab;--line:rgba(255,255,255,.1);--soft:#1f1f21;--acc:#6ea8fe;--accsoft:rgba(110,168,254,.12);--danger:#ff7b72;--rule:rgba(140,170,220,.1);--margin:rgba(255,107,94,.35);--hole:#0a0a0a;color-scheme:dark}}
 :root[data-mode=dark]{--bg:#121212;--desk:#0a0a0a;--ink:#e6e6e6;--sub:#a0a4ab;--line:rgba(255,255,255,.1);--soft:#1f1f21;--acc:#6ea8fe;--accsoft:rgba(110,168,254,.12);--danger:#ff7b72;--rule:rgba(140,170,220,.1);--margin:rgba(255,107,94,.35);--hole:#0a0a0a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,.tabs a,.seg button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
 .n{font-variant-numeric:tabular-nums}
-.wrap{max-width:640px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 20px calc(90px + env(safe-area-inset-bottom))}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+@media(min-width:500px){.wrap{padding-left:24px;padding-right:24px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs nav{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
-.tabs a{min-height:56px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--sub);font-size:14px;font-weight:600}
-.tabs a[aria-current=page]{color:var(--ink)}
-.tabs a[aria-current=page]::after{content:"";width:5px;height:5px;border-radius:9px;background:var(--acc);margin-left:6px}
+.tabs a{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-top:4px;text-decoration:none;color:var(--sub);font-size:11px;font-weight:600}
+.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current=page]{color:var(--acc)}
 .view{display:none}.view.on{display:block}
-.top{display:flex;align-items:center;gap:2px;min-height:44px}
+.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:2px;min-height:44px;margin:0 -16px;padding:env(safe-area-inset-top) 8px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .top .sp{flex:1}
-.tb{min-height:44px;min-width:40px;padding:0 8px;font-size:17px;color:var(--acc);display:inline-flex;align-items:center;justify-content:center}
-h1{font-size:32px;line-height:1.15;font-weight:700;margin:4px 0 0;letter-spacing:-.01em}
+.tb{min-height:44px;min-width:44px;padding:0 8px;font-size:17px;color:var(--acc);display:inline-flex;align-items:center;justify-content:center}
+h1{font-size:30px;line-height:1.15;font-weight:700;margin:4px 0 0;letter-spacing:-.01em}
 .cap{color:var(--sub);font-size:15px;margin:2px 0 0}
 .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:30px 0 4px;font-size:20px;font-weight:700}
 .h button,.h a{font-size:15px;font-weight:400;color:var(--acc);text-decoration:none;min-height:32px}
@@ -51,14 +54,15 @@ h1{font-size:32px;line-height:1.15;font-weight:700;margin:4px 0 0;letter-spacing
 </style>
 </head>
 <body>
-<div class="tabs"><nav aria-label="ページ"><a href="#today" id="n-today">スケジュール</a><a href="#calendar" id="n-calendar">カレンダー</a><a href="#notes" id="n-notes">ノート</a></nav></div>
+<div class="tabs"><nav aria-label="ページ"><a href="#today" id="n-today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>スケジュール</a><a href="#calendar" id="n-calendar"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>カレンダー</a><a href="#notes" id="n-notes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 3v18M11.5 8h4.5M11.5 12h4.5"/></svg>ノート</a></nav></div>
 
 <style>
 .now{margin-top:18px;padding-left:14px;border-left:3px solid var(--acc)}
 .now .l{font-size:13px;font-weight:600;color:var(--acc)}
 .now .t{font-size:24px;font-weight:700;line-height:1.3}
 .now .m{font-size:15px;color:var(--sub)}
-.tl>li{display:grid;grid-template-columns:48px minmax(0,1fr) 28px;gap:12px;align-items:center}
+.tl>li{display:grid;grid-template-columns:46px minmax(0,1fr) 44px;gap:10px;align-items:center;min-height:52px}
+.tl .ck{justify-self:center}
 .tl .tm{font-size:15px;color:var(--sub)}
 .tl small{display:block;font-size:13px;color:var(--sub);line-height:1.4}
 .tl li.cur .tm,.tl li.cur .w>span{color:var(--acc);font-weight:600}
@@ -66,7 +70,7 @@ h1{font-size:32px;line-height:1.15;font-weight:700;margin:4px 0 0;letter-spacing
 .tl li.done .w>span{text-decoration:line-through;color:var(--sub)}
 .tl .w{cursor:pointer}
 .tl .mm{display:block;font-size:14px;color:var(--acc);white-space:pre-wrap;line-height:1.45;margin-top:2px}
-.tl li.mo{grid-template-columns:48px minmax(0,1fr) 28px}
+
 .tl .mb{grid-column:2/4;display:grid;gap:6px}
 .tl .mb textarea{width:100%;min-height:60px;border:0;background:var(--soft);border-radius:8px;padding:8px 10px;font-size:16px;line-height:1.5;resize:vertical}
 .tl .mb div{display:flex;gap:8px;justify-content:flex-end}
@@ -134,6 +138,8 @@ h1{font-size:32px;line-height:1.15;font-weight:700;margin:4px 0 0;letter-spacing
 </section>
 
 <style>
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(72px + env(safe-area-inset-bottom));z-index:19;width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;font-size:30px;font-weight:300;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.fab:active{transform:scale(.95)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:10px;border-bottom:.5px solid var(--line);padding-bottom:6px}
 .cal .wd{text-align:center;font-size:12px;color:var(--sub);padding-bottom:6px}
 .cal button{height:46px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:17px}
@@ -155,8 +161,9 @@ h1{font-size:32px;line-height:1.15;font-weight:700;margin:4px 0 0;letter-spacing
 .f textarea{resize:vertical;min-height:50px}
 </style>
 <section class="view" id="v-calendar">
- <div class="top"><button class="tb" id="mprev" type="button" aria-label="前の月">‹</button><button class="tb" id="mnext" type="button" aria-label="次の月">›</button><button class="tb" id="mnow" type="button">今日</button><span class="sp"></span><button class="tb" id="fmtBtn" type="button">フォーマット</button><button class="tb" id="evadd" type="button" aria-label="予定を追加" style="font-size:28px;font-weight:300">＋</button></div>
+ <div class="top"><button class="tb" id="mprev" type="button" aria-label="前の月">‹</button><button class="tb" id="mnext" type="button" aria-label="次の月">›</button><button class="tb" id="mnow" type="button">今日</button><span class="sp"></span><button class="tb" id="fmtBtn" type="button">フォーマット</button></div>
  <h1 class="n" id="mt"></h1>
+ <button class="fab" id="evadd" type="button" aria-label="予定を追加">＋</button>
  <div id="calmain">
  <div class="cal" id="grid"></div>
  <div id="evformw" hidden><div class="h"><span id="evft">新規予定</span></div>
@@ -185,8 +192,8 @@ h1{font-size:32px;line-height:1.15;font-weight:700;margin:4px 0 0;letter-spacing
 </section>
 
 <style>
-.chips{display:flex;gap:6px;overflow-x:auto;margin:12px -20px 0;padding:0 20px;scrollbar-width:none}
-.chips button{flex:none;min-height:32px;padding:0 12px;border-radius:99px;font-size:15px;color:var(--sub)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:12px -16px 0;padding:0 16px;scrollbar-width:none}
+.chips button{flex:none;min-height:36px;padding:0 12px;border-radius:99px;font-size:15px;color:var(--sub)}
 .chips button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:600}
 .srch{width:100%;min-height:38px;border:0;background:var(--soft);border-radius:10px;padding:0 12px;font-size:17px;margin-top:10px}
 .mg>li{display:flex;align-items:center;gap:10px}.mg>li span{flex:1}
@@ -213,10 +220,10 @@ h1{font-size:32px;line-height:1.15;font-weight:700;margin:4px 0 0;letter-spacing
 .shelf .tt{display:block;margin-top:8px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shelf .dd{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .newbook .cover{background:transparent;box-shadow:none;border:1.5px dashed var(--sub);opacity:.6;border-radius:3px 10px 10px 3px;display:grid;place-items:center;color:var(--sub);font-size:34px;font-weight:200}
-#nev{background:var(--desk);margin:-8px -20px 0;padding:0 0 40px;min-height:100vh;position:relative;z-index:2}
-.nbar{display:flex;align-items:center;gap:2px;min-height:48px;padding:calc(4px + env(safe-area-inset-top)) 12px 0}
+#nev{background:var(--desk);margin:0 -16px;padding:0 0 40px;min-height:100vh;position:relative;z-index:2}
+.nbar{position:sticky;top:0;z-index:7;display:flex;align-items:center;gap:2px;min-height:48px;padding:env(safe-area-inset-top) 6px 0;background:color-mix(in srgb,var(--desk) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .nbar input{flex:1;border:0;background:none;font-size:17px;font-weight:600;text-align:center;min-height:40px}
-.tools{position:sticky;top:8px;z-index:6;margin:4px auto 0;width:max-content;max-width:calc(100% - 24px);display:flex;gap:2px;overflow-x:auto;padding:5px;border-radius:14px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 2px 12px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.06);scrollbar-width:none}
+.tools{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:6;margin:4px auto 0;width:max-content;max-width:calc(100% - 24px);display:flex;gap:2px;overflow-x:auto;padding:5px;border-radius:14px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 2px 12px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.06);scrollbar-width:none}
 .tools button{flex:none;min-width:36px;height:34px;padding:0 7px;border-radius:9px;font-size:16px}
 .tools button:active,.tools button.on{background:var(--soft)}
 .tools .dot{display:block;width:18px;height:18px;border-radius:50%;margin:auto;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.15)}
@@ -227,7 +234,8 @@ h1{font-size:32px;line-height:1.15;font-weight:700;margin:4px 0 0;letter-spacing
 .cols button{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px solid transparent}
 .cols button[aria-pressed=true]{border-color:var(--ink)}
 .cols button i{width:24px;height:24px;border-radius:50%;display:block}
-.sheets{display:grid;gap:8px;padding:16px 14px 0;justify-items:center}
+.sheets{display:grid;gap:8px;padding:14px 10px 0;justify-items:center}
+@media(max-width:480px){.sheet{padding:26px 16px 24px}.sheet.loose{padding-left:44px}.sheet.loose::before{left:34px}.sheet.loose::after{left:8px;width:12px;background-size:12px 25%}.sheet.ruled,.sheet.loose{background-size:100% 27px,100% var(--lh),auto;background-position:0 0,0 26px,0 0}}
 .sheet{--lh:30px;--rl:rgba(80,120,200,.22);--mg:rgba(230,70,70,.45);--txt:#2d2b27;--pp:#fcfbf7;width:100%;max-width:620px;aspect-ratio:1/1.38;background:var(--pp);color:var(--txt);border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 24px rgba(0,0,0,.10);padding:34px 26px 30px;position:relative}
 .sheet.cream{--pp:#f7f0dc}
 .sheet.dark{--pp:#242426;--txt:#ececf0;--rl:rgba(255,255,255,.12);--mg:rgba(255,105,97,.5)}
