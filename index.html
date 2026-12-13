@@ -113,6 +113,9 @@ h1{font-size:30px;line-height:1.15;font-weight:700;margin:4px 0 0;letter-spacing
   <div class="sub" style="margin:14px 0 6px">データ（この端末にだけ保存されます）</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="bk">バックアップを保存</button><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">復元<input type="file" id="rs" accept=".json,application/json" hidden></label></div>
   <div class="ok" id="bkmsg" style="margin-top:6px"></div>
+  <div class="sub" style="margin:14px 0 6px">ウィジェット（Scriptable）</div>
+  <button class="btn p" type="button" id="towidget">ウィジェットに反映</button>
+  <div class="ok" id="wgmsg" style="margin-top:6px">時間割・予定・メモを変えたら押してください。今日から30日分を送ります。</div>
  </div>
  <div class="seg" id="sseg" style="margin:4px 0 14px"><button type="button" data-m="day" aria-pressed="true">今日</button><button type="button" data-m="week" aria-pressed="false">1週間</button></div>
  <div id="sweek" hidden>
@@ -577,6 +580,14 @@ $('#bk').onclick=()=>{flush();nflush();const o={};try{for(let i=0;i<localStorage
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='schedule-backup-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();$('#bkmsg').textContent='保存しました'};
 $('#rs').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());let n=0;for(const k in o){if(k.startsWith('sch:')&&typeof o[k]==='string'){localStorage.setItem(k,o[k]);n++}}
  events=LS.get('events')||[];tpls=LS.get('tpls')||[];applyTheme();loadDay();loadMemos();$('#bkmsg').textContent=n+'件を復元しました'}catch(err){$('#bkmsg').textContent='このファイルは読み込めませんでした'}e.target.value=''};
+
+/* widget export */
+$('#towidget').onclick=async()=>{flush();const days={},base=new Date();base.setHours(0,0,0,0);
+ for(let i=-1;i<=30;i++){const d=new Date(base);d.setDate(base.getDate()+i);const k=ymd(d),p=planFor(d),dm=(LS.get('day-'+k)||{}).memos||{};
+  days[k]={t:p.type,i:p.items.map(x=>[x[0],x[1],x[2]]),e:evFor(k).map(e=>(e.time&&(!e.end||e.date===k)?e.time+' ':'')+e.title),m:dm}}
+ const txt='DAILYNOTE:'+JSON.stringify({v:1,at:Date.now(),url:location.href.split('#')[0],days});
+ try{await navigator.clipboard.writeText(txt);$('#wgmsg').textContent='Scriptableを開いています…（「開く」を押してください）';location.href='scriptable:///run/schedule-widget?import=1'}
+ catch(e){$('#wgmsg').textContent='コピーできませんでした。ホーム画面に追加したアプリから押してください。'}};
 
 /* routing */
 const VIEWS=['today','calendar','notes'];
